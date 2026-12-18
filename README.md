@@ -76,6 +76,35 @@ powershell -ExecutionPolicy Bypass -File .\Setup-OutlookCompanyMailbox-GUI.ps1 -
 
 It exercises the pure helpers (address normalisation, company code, PST naming, path joining, drive picking, PRF generation, server copy planning) with 53 checks and prints PASS/FAIL for each. All 53 checks pass on PowerShell 7.4.6.
 
+## What it prints
+
+Real output of the logic self-test (`-SelfTest`, PowerShell 7.4.6):
+
+```
+== Logic self-test ==
+  PASS  valid email
+  PASS  company code: contoso.com
+  PASS  PST name
+  PASS  PRF: no password
+  PASS  PRF: PST is the DefaultStore
+  PASS  PRF: LeaveOnServer
+  PASS  PRF: SMTP off uses incoming server
+  ...
+All good: 53 checks passed.
+```
+
+In the window, a run ends with a log of what was done and anything left for a human:
+
+```
+1) Profile "ACME" created from the PRF file.
+2) PST created: D:\Outlook\contoso.com\j ACME 12-2026.pst
+3) Delivery location set to that PST.
+4) Password written into the profile (DPAPI).
+5) Rule "CC self on send" created.
+6) Rule "Copy sent to folder" created.
+Finished successfully.
+```
+
 ## Limitations
 
 - POP3 only; IMAP and Exchange/Microsoft 365 accounts are not created by the tool.
